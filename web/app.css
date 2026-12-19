@@ -22,7 +22,7 @@ header{background:white;border-bottom:1px solid var(--rule)}
 .nav,footer{margin:auto;width:min(1160px,89%);display:flex;align-items:center;justify-content:space-between}
 .nav{height:80px}
 .brand{display:flex;align-items:center;gap:10px;font:800 25px/1 var(--title);letter-spacing:-1.2px}
-nav,footer div,.actions,.privacy,.toolbar,.end-actions{display:flex;align-items:center;gap:26px}
+nav,.actions,.privacy,.toolbar,.end-actions{display:flex;align-items:center;gap:26px}
 nav{color:#38534c}
 .sample,.outline{padding:11px 17px;border:1px solid #c6d9d0;background:white;border-radius:10px;color:var(--deep)}
 .sample{border-color:#b9dccd;background:#f3fbf7}
@@ -77,7 +77,7 @@ textarea::placeholder{color:#778982;opacity:1}
 .privacy svg{width:16px;height:16px}
 #notice{margin:18px auto 0;max-width:720px;font-size:15px;color:#8a331d;background:#fff4ed;border:1px solid #f4d1bc;border-radius:12px;padding:12px 16px;text-align:center}
 footer{border-top:1px solid var(--rule);padding:23px 0 27px;color:var(--muted);font-size:13px}
-footer button,footer a{font-size:13px;font-weight:550}
+footer button{font-size:13px;font-weight:550}
 dialog{padding:34px;width:min(90%,500px);color:var(--ink)}
 dialog::backdrop{background:#0b2f295e;backdrop-filter:blur(4px)}
 dialog h2{font-size:25px;padding-right:28px}
@@ -156,8 +156,7 @@ tr.selected{background:#eff9f4}
  .reset{position:static}
  .privacy{font-size:13px}
  main{padding-bottom:40px}
- footer,footer a,footer button{font-size:12px}
- footer div{gap:12px}
+ footer,footer button{font-size:12px}
  .report{padding:18px;border-radius:16px}
  .toolbar{gap:13px}
  .toolbar button{font-size:13px;gap:5px}
