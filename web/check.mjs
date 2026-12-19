@@ -66,6 +66,10 @@ try {
     await page.evaluate(()=>document.fonts.ready);
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
     assert.equal(overflow,false,'Horizontal overflow on '+name);
+    if (await $('#comparison table').isVisible()) {
+      const fits = await $('#comparison .scroll').evaluate(el=>el.scrollWidth<=el.clientWidth);
+      assert(fits,'Comparison table overflow on '+name);
+    }
     if (screenshotDir) await page.screenshot({path:join(screenshotDir,name+'.png'),fullPage:true});
   }
   async function analyze() {
@@ -84,6 +88,16 @@ try {
   const response=await page.goto(url,{waitUntil:'networkidle'});
   assert.equal(response.status(),200);
   await snap('desktop');
+  await $('nav [data-help="privacy"]').click();
+  assert.match(await $('#dialogBody').innerText(), /on your device/i);
+  await $('#close').click();
+  const choosing = page.waitForEvent('filechooser');
+  await $('#browse').click();
+  const chooser = await choosing;
+  assert.equal(await chooser.element().getAttribute('id'), 'resumeFile');
+  await page.setViewportSize({width:320,height:640});
+  await snap('narrow');
+  await page.setViewportSize({width:1440,height:920});
   await $('#analyze').click();
   assert.match(await $('#notice').innerText(),/resume/i);
   await $('nav [data-help="how"]').click();
@@ -91,6 +105,7 @@ try {
   await page.keyboard.press('Escape');
   await $('#sample').click();
   await page.waitForFunction(()=>document.getElementById('resume').value.includes('FastAPI'));
+  await snap('example');
   await analyze();
   assert.deepEqual(await jsonReport(),expected);
   console.log('PASS — reference JSON and sample report');
@@ -102,6 +117,12 @@ try {
   await $('tbody button').last().click();
   assert.equal(await $('.meter strong').innerText(),'11.7%');
   await snap('multiple');
+  await page.setViewportSize({width:320,height:640});
+  await snap('narrow-comparison');
+  assert.equal(await $('tbody tr.selected td:last-child').innerText(),'3');
+  await page.setViewportSize({width:768,height:1024});
+  await snap('tablet-comparison');
+  await page.setViewportSize({width:1440,height:920});
   console.log('PASS — two jobs and role selection');
   await $('#restart').click();
   await $('#confirm').click();
@@ -140,6 +161,26 @@ try {
   assert.equal(await $('.meter strong').innerText(),'100.0%');
   await snap('mobile-report');
   console.log('PASS — TXT, malformed file, clearing, mobile paste and aliases');
+  await $('#edit').click();
+  await page.setViewportSize({width:320,height:640});
+  for (let i=2; i<=10; i++) {
+    await $('#addJob').click();
+    await $('#job').fill('SQL and Docker');
+  }
+  assert.equal(await $('#addJob').isVisible(),false);
+  assert.equal(await $('#tabs [aria-pressed=true]').innerText(),'Job 10');
+  const selectedVisible = await $('#tabs').evaluate(tabs=>{
+    const active=tabs.querySelector('.selected');
+    return active.offsetLeft >= tabs.scrollLeft &&
+      active.offsetLeft + active.offsetWidth <= tabs.scrollLeft + tabs.clientWidth + 1;
+  });
+  assert(selectedVisible,'Active job should be visible in the tab strip');
+  await snap('ten-jobs');
+  await analyze();
+  assert.equal(await $('tbody tr').count(),10);
+  assert.equal(await $('#another').isVisible(),false);
+  await snap('ten-results');
+  console.log('PASS — small screens and ten-job comparison');
   for(const [method,urlString,body] of requests) {
     if (urlString.startsWith('blob:')||urlString.startsWith('data:')) continue;
     const target=new URL(urlString);

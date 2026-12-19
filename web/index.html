@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f6f9f7">
+  <meta name="theme-color" content="#ffffff">
   <title>RoleRhyme — Resume Match Scorer</title>
   <meta name="description" content="Compare your resume with up to ten job descriptions. Check skill gaps and text similarity directly in your browser. No account or file uploads to a server.">
   <link rel="icon" href="/mark.svg">
@@ -15,102 +15,98 @@
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h5"/></symbol>
-    <symbol id="i-job" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-14 5q10 5 20 0m-10 1v3"/></symbol>
     <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1-1.5 2.4m0 2.7v.1"/></symbol>
-    <symbol id="i-sample" viewBox="0 0 24 24"><path d="M10 3h4M9 3v6L3.6 18a2 2 0 0 0 1.7 3h13.4a2 2 0 0 0 1.7-3L15 9V3M7 13h10M11 17h.1"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
     <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11-8.6 8.6a6 6 0 0 1-8.5-8.5l8.6-8.4a4 4 0 1 1 5.7 5.6l-8.6 8.5a2 2 0 0 1-2.8-2.8L14 6"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
     <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"/></symbol>
   </svg>
   <header>
-    <div class="nav">
-      <div class="brand"><img src="/mark.svg" width="37" height="37" alt="">RoleRhyme</div>
-      <nav aria-label="Tools">
-        <button data-help="how"><svg><use href="#i-help"/></svg>How it works</button>
-        <button id="sample" class="sample"><svg><use href="#i-sample"/></svg>Try example</button>
+    <div class="wrap nav">
+      <div class="brand"><img src="/mark.svg" width="32" height="32" alt="">RoleRhyme</div>
+      <nav aria-label="Help">
+        <button data-help="how">How it works</button>
+        <button data-help="privacy">Privacy</button>
       </nav>
     </div>
   </header>
-  <main>
-    <div class="hero">
-      <svg id="waves" viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <h1 id="title" tabindex="-1">Resume <em>match</em> scorer</h1>
-      <p id="intro">Compare your resume with a job description to see your strengths and skill gaps.</p>
-    </div>
+  <main class="wrap">
     <noscript>Enable JavaScript to run the scorer in your browser.</noscript>
-    <form id="inputs" class="wrap" autocomplete="off" novalidate>
+    <form id="inputs" autocomplete="off" novalidate>
+      <div class="heading">
+        <div>
+          <h1 id="title" tabindex="-1">Compare your resume</h1>
+          <p>Find matching skills and gaps across up to 10 job descriptions.</p>
+        </div>
+        <button type="button" id="sample" class="outline"><svg aria-hidden="true"><use href="#i-doc"/></svg>Try an example</button>
+      </div>
       <div class="panels">
-        <section class="card" id="resumeCard">
-          <div class="card-head">
-            <div class="iconbox"><svg><use href="#i-doc"/></svg></div>
+        <section id="resumeCard">
+          <div class="field-label">
             <h2>Your resume</h2>
-            <button type="button" class="text-btn" id="toggleResume"><svg><use href="#i-pencil"/></svg><span>Paste text</span></button>
+            <button type="button" id="toggleResume"><svg aria-hidden="true"><use href="#i-pencil"/></svg><span>Paste text</span></button>
           </div>
           <input type="file" id="resumeFile" accept=".txt,.pdf,.docx" hidden>
-          <div id="drop" class="drop">
-            <svg class="art" viewBox="0 0 154 104" fill="none" aria-hidden="true">
-              <ellipse cx="76" cy="56" rx="60" ry="41" fill="#e0f4eb"/>
-              <path d="M25 26h8m-4-4v8m94 3h8m-4-4v8M15 68h6m-3-3v6" stroke="#60b39d" stroke-width="2" stroke-linecap="round"/>
-              <rect x="40" y="14" width="57" height="74" rx="6" transform="rotate(-12 68 51)" fill="#b4e3d3" stroke="#438e79" stroke-width="1.6"/>
-              <g transform="rotate(7 83 52)">
-                <path d="M60 9h31l17 17v55q0 6-6 6H60q-6 0-6-6V15q0-6 6-6Z" fill="#fff" stroke="#206853" stroke-width="2"/>
-                <path d="M91 10v11q0 5 5 5h11" fill="#d0efe4" stroke="#206853" stroke-width="2"/>
-                <circle cx="71" cy="30" r="5.5" fill="#78c4ae"/>
-                <path d="M63 44a8 8 0 0 1 16 0" fill="#78c4ae"/>
-                <path d="M85 36h12m-12 6h9M65 55h31m-31 8h26m-26 8h18" stroke="#9abcb2" stroke-width="3.4" stroke-linecap="round"/>
-              </g>
-              <circle cx="109" cy="76" r="20" fill="#08765e" stroke="#f7fffb" stroke-width="3"/>
-              <path d="M109 85V67m-7 7 7-7 7 7" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <h3>Drop your resume here</h3>
-            <p>PDF, DOCX or TXT · Up to 5 MB</p>
-            <button type="button" id="browse" class="outline"><svg><use href="#i-upload"/></svg>Choose file</button>
+          <div id="drop">
+            <button type="button" id="browse">
+              <svg class="document" viewBox="0 0 56 70" aria-hidden="true">
+                <rect x="1" y="1" width="54" height="68" rx="3" fill="white" stroke="#9ea9a7" stroke-width="1.4"/>
+                <path d="M10 13h22" stroke="currentColor" stroke-width="3.6"/>
+                <path d="M10 20h14m-14 9h36M10 35h30M10 41h34M10 53h36M10 59h22" stroke="#b7c1bf" stroke-width="2"/>
+              </svg>
+              <span><strong>Choose a file</strong> or drag it here</span>
+              <small>PDF, DOCX or TXT up to 5 MB</small>
+            </button>
           </div>
           <div class="editor" id="resumeEditor" hidden>
-            <textarea id="resume" aria-label="Resume text" placeholder="Paste your resume here…" spellcheck="false" autocomplete="off"></textarea>
+            <textarea id="resume" aria-label="Resume text" placeholder="Paste your resume here" spellcheck="false" autocomplete="off"></textarea>
             <div class="editor-foot"><span id="resumeInfo">Resume text</span><span id="resumeCount">0 characters</span></div>
           </div>
         </section>
-        <section class="card" id="jobCard">
-          <div class="card-head">
-            <div class="iconbox violet"><svg><use href="#i-job"/></svg></div>
+        <section id="jobCard">
+          <div class="field-label">
             <h2>Job description</h2>
-            <button type="button" id="addJob" class="text-btn"><svg><use href="#i-add"/></svg>Add job</button>
+            <button type="button" id="addJob"><svg aria-hidden="true"><use href="#i-add"/></svg>Add job</button>
           </div>
-          <div id="tabs" class="tabs" hidden></div>
           <input id="jobFile" type="file" accept=".txt,.pdf,.docx" hidden>
           <div class="editor" id="jobEditor">
-            <textarea aria-label="Job description" id="job" spellcheck="false" autocomplete="off" placeholder="Paste the job description here, including responsibilities, requirements and preferred skills…"></textarea>
-            <div class="editor-foot"><button type="button" id="attach"><svg><use href="#i-clip"/></svg>Attach file</button><span id="jobCount">0 characters</span></div>
+            <div id="tabs" aria-label="Job descriptions" role="group" hidden></div>
+            <textarea aria-label="Job description" id="job" spellcheck="false" autocomplete="off" placeholder="Paste the job description here"></textarea>
+            <div class="editor-foot">
+              <button type="button" id="attach"><svg aria-hidden="true"><use href="#i-clip"/></svg>Attach file</button>
+              <span id="jobCount">0 characters</span>
+            </div>
           </div>
         </section>
       </div>
       <div id="notice" role="alert" hidden></div>
       <div class="actions">
-        <button type="submit" class="primary" id="analyze"><span>Analyze match</span><svg><use href="#i-arrow"/></svg></button>
-        <button type="button" id="clear" class="reset" hidden>Clear all</button>
+        <p class="privacy"><svg aria-hidden="true"><use href="#i-lock"/></svg>Your documents stay in this browser.</p>
+        <button type="button" id="clear" hidden>Clear all</button>
+        <button type="submit" class="primary" id="analyze"><span>Analyze match</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </div>
-      <div class="privacy"><svg><use href="#i-lock"/></svg> Your documents stay in this browser.</div>
     </form>
-    <section class="wrap" id="results" hidden>
-      <div class="toolbar">
-        <button id="edit" class="outline"><svg><use href="#i-pencil"/></svg>Edit inputs</button>
-        <button id="download"><svg><use href="#i-down"/></svg>Save JSON</button>
-        <button id="print"><svg><use href="#i-print"/></svg>Print / PDF</button>
+    <section id="results" hidden>
+      <div class="heading">
+        <h1 id="reportTitle" tabindex="-1">Match report</h1>
+        <div class="toolbar">
+          <button id="edit" class="outline"><svg aria-hidden="true"><use href="#i-pencil"/></svg>Edit inputs</button>
+          <button id="download"><svg aria-hidden="true"><use href="#i-down"/></svg>Save JSON</button>
+          <button id="print"><svg aria-hidden="true"><use href="#i-print"/></svg>Print / PDF</button>
+        </div>
       </div>
       <div id="comparison"></div>
       <div id="analysis" aria-live="polite"></div>
-      <div class="end-actions"><button class="outline" id="another"><svg><use href="#i-add"/></svg>Compare another job</button><button id="restart">Start over</button></div>
+      <div class="end-actions">
+        <button class="outline" id="another"><svg aria-hidden="true"><use href="#i-add"/></svg>Compare another job</button>
+        <button id="restart">Start over</button>
+      </div>
     </section>
   </main>
-  <footer><span>RoleRhyme</span><button data-help="privacy">Privacy</button></footer>
   <dialog id="dialog" aria-labelledby="dialogTitle">
     <button id="close" aria-label="Close"><svg><use href="#i-x"/></svg></button>
     <h2 id="dialogTitle"></h2>
