@@ -1,0 +1,4 @@
+Backend developer
+Built a Python service with FastAPI and PostgreSQL to validate sensor readings.
+Wrote unit testing documentation and used pytest for data validation.
+Packaged the service with Docker and set up CI/CD in GitHub Actions.

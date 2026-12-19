@@ -1,0 +1,6 @@
+Backend developer
+Build a Python service with FastAPI and PostgreSQL for sensor readings.
+Required skills: Python, FastAPI, PostgreSQL, Docker, AWS and REST APIs.
+Preferred skills: Kubernetes and GitHub Actions.
+Responsibilities
+Own data validation, unit testing, monitoring and incident response.

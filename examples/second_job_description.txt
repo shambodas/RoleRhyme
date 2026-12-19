@@ -1,0 +1,5 @@
+Embedded systems developer
+Required skills: Embedded C, UART and SPI.
+Preferred skills: Python and Git.
+Responsibilities
+Write firmware and perform hardware testing for sensor boards.

@@ -1,0 +1,85 @@
+{
+  "version": "1.0.0",
+  "resume_skills": [
+    "CI/CD",
+    "Docker",
+    "FastAPI",
+    "GitHub Actions",
+    "PostgreSQL",
+    "Python",
+    "pytest"
+  ],
+  "denied_skills": [],
+  "results": [
+    {
+      "job_index": 1,
+      "overall_score": 47.3,
+      "text_similarity": 37.2,
+      "weights": {
+        "text": 0.6,
+        "skills": 0.4
+      },
+      "skills": {
+        "matched": [
+          "Docker",
+          "FastAPI",
+          "GitHub Actions",
+          "PostgreSQL",
+          "Python"
+        ],
+        "missing": [
+          "AWS",
+          "Kubernetes",
+          "REST API"
+        ],
+        "coverage": 62.5,
+        "job": [
+          "AWS",
+          "Docker",
+          "FastAPI",
+          "GitHub Actions",
+          "Kubernetes",
+          "PostgreSQL",
+          "Python",
+          "REST API"
+        ],
+        "extra": [
+          "CI/CD",
+          "pytest"
+        ],
+        "priority": {
+          "required": [
+            "AWS",
+            "Docker",
+            "FastAPI",
+            "PostgreSQL",
+            "Python",
+            "REST API"
+          ],
+          "preferred": [
+            "GitHub Actions",
+            "Kubernetes"
+          ],
+          "uncertain": []
+        },
+        "required_gaps": [
+          "AWS",
+          "REST API"
+        ],
+        "review_context": []
+      },
+      "keywords": {
+        "matched": [
+          "data validation",
+          "unit testing"
+        ],
+        "missing": [
+          "incident response",
+          "monitoring"
+        ],
+        "coverage": 50.0
+      },
+      "rank": 1
+    }
+  ]
+}
