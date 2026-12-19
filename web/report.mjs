@@ -29,7 +29,7 @@ function group(parent, title, items, tone='') {
   parent.append(chips);
 }
 
-function comparison(data, active) {
+function comparison(data, active, documents) {
   const card=node('div',null,'report');
   const scroll=node('div',null,'scroll');
   const table=node('table');
@@ -43,7 +43,7 @@ function comparison(data, active) {
     const choice=node('button','Job ' + row.job_index);
     choice.setAttribute('aria-pressed',String(row===active));
     choice.onclick=()=>{
-      render(data,row);
+      render(data,row,documents);
       $('analysis').scrollIntoView({block:'start'});
       $('analysis').focus({preventScroll:true});
     };
@@ -68,9 +68,9 @@ function summary(row, multiple) {
   const total=skills.job.length;
   copy.append(node('div',multiple ? 'Job ' + row.job_index + ' · Rank ' + row.rank : 'Resume to job','eyebrow'),
     node('h2','Overall match'),
-    node('p',total ? skills.matched.length + ' of ' + total + ' recognized technical skills matched.' : 'No recognized technical skills in the posting. This score uses text similarity alone.'));
+    node('p',total ? skills.matched.length + ' of ' + total + (total === 1 ? ' recognized skill matched.' : ' recognized skills matched.') : 'No catalog skills found. This score uses wording alone. Check specific phrases below.'));
   const bars=node('div',null,'bars');
-  for (const [label,value] of [['Text similarity',row.text_similarity],['Technical skills',skills.coverage],['Keywords',row.keywords.coverage]]) {
+  for (const [label,value] of [['Text similarity',row.text_similarity],['Job skills',skills.coverage],['Keywords',row.keywords.coverage]]) {
     const block=node('div');
     const desc=node('div',null,'row-label');
     desc.append(node('span',label),node('strong',pct(value)));
@@ -88,7 +88,39 @@ function summary(row, multiple) {
   return card;
 }
 
-function guidance(row,data) {
+// This optional literal check never changes the score or the downloaded JSON.
+function phraseCheck(resume, job) {
+  const details = node('details',null,'phrase-check');
+  const field = node('input');
+  field.type = 'text';
+  field.maxLength = 120;
+  field.autocomplete = 'off';
+  field.spellcheck = false;
+  field.placeholder = 'Skill, tool or qualification';
+  field.setAttribute('aria-label','Phrase to check');
+  const result = node('p');
+  result.setAttribute('role','status');
+  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
+  const texts = [resume,job].map(normalize);
+  field.oninput = () => {
+    const phrase = normalize(field.value);
+    if (!phrase) { result.textContent = ''; return; }
+    // Escape all input and preserve punctuation in skills such as C++ and C#.
+    const literal = phrase.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&');
+    const boundary = '[\\p{L}\\p{M}\\p{N}_+#]';
+    const pattern = new RegExp('(?<!'+boundary+')'+literal+'(?!'+boundary+')','u');
+    const [cv,listing] = texts.map(text=>pattern.test(text));
+    result.textContent = cv && listing ? 'Found in both documents.' :
+      cv ? 'Found only in your resume.' : listing ? 'Found only in the job description.' :
+      'This wording does not appear in either document.';
+  };
+  details.append(node('summary','Check another phrase'),
+    node('p','Check exact wording in these two documents. This does not change the score or saved report.'),
+    field,result);
+  return details;
+}
+
+function guidance(row,data,documents) {
   const panel=node('div',null,'report');
   panel.append(node('h2','What to improve first'));
   const list=node('ol',null,'next-list');
@@ -103,25 +135,26 @@ function guidance(row,data) {
     list.append(node('li','Check the wording around ' + skills.review_context.join(', ') + '. The text may describe an alternative or a lack of experience.' + (denied.length?' The scorer excluded ' + denied.join(', ') + ' from your credited skills.':'')));
   }
   if (gaps.length) {
-    list.append(node('li','Check the required skills ' + gaps.slice(0,3).join(', ') + '. If you have used one, name the project and your contribution. Otherwise, consider it a learning goal.'));
+    list.append(node('li','Check the required skills ' + gaps.slice(0,3).join(', ') + '. If you have relevant experience, say where you used it. List credentials only if you hold them.'));
   } else if (other.length) {
     list.append(node('li','Review the other gaps, starting with ' + other.slice(0,2).join(' and ') + '. Check how important they are to the role before making changes.'));
   }
-  if (evidence) list.append(node('li','Strengthen your Experience or Projects section with an example of using ' + evidence + '. Describe what you did, why you did it and an outcome you can verify.'));
+  if (evidence) list.append(node('li','In your experience section, give an example of ' + evidence + '. Describe what you did, why you did it and an outcome you can verify.'));
   if (missing) list.append(node('li','Look for relevant work involving ' + missing + '. Use the posting’s wording only if it accurately describes that work.'));
   if (!list.children.length) list.append(node('li','Choose one responsibility in the posting and describe a real project that shows how you handled it. Include an outcome you can verify.'));
-  const method=skills.coverage==null ? 'Text similarity alone determines this score.' : 'The score combines 60% TF-IDF text similarity with 40% technical skill coverage.';
+  const method=skills.coverage==null ? 'Text similarity alone determines this score.' : 'The score combines 60% TF-IDF text similarity with 40% job skill coverage.';
   panel.append(list,node('p',method + ' Keywords are diagnostic only. A missing term can mean different wording. This tool cannot verify ability or predict an ATS or hiring outcome.','note'));
+  panel.append(phraseCheck(documents.resume, documents.jobs[row.job_index - 1]));
   return panel;
 }
 
-function render(data,row) {
+function render(data,row,documents) {
   const skills=row.skills;
   const matches=node('div',null,'report');
   const missing=node('div',null,'report');
   matches.append(node('h2','What matches'));
   missing.append(node('h2','Skills to check'));
-  group(matches,'Technical skills',skills.matched);
+  group(matches,'Job skills',skills.matched);
   group(matches,'Shared keywords',row.keywords.matched);
   if (skills.extra.length) group(matches,'Other resume skills',skills.extra,'neutral');
   group(missing,'Required gaps',skills.required_gaps,'gap');
@@ -133,13 +166,13 @@ function render(data,row) {
   const details=node('div',null,'details');
   details.append(matches,missing);
   const multi=data.results.length>1;
-  if (multi) comparison(data,row);
+  if (multi) comparison(data,row,documents);
   const analysis=$('analysis');
   analysis.tabIndex=-1;
-  analysis.replaceChildren(summary(row,multi),details,guidance(row,data));
+  analysis.replaceChildren(summary(row,multi),details,guidance(row,data,documents));
 }
 
-export function showReport(data) {
+export function showReport(data,documents) {
   $('comparison').replaceChildren();
-  render(data, data.results[0]);
+  render(data, data.results[0],documents);
 }

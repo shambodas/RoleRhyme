@@ -1,0 +1,77 @@
+[
+  {
+    "title": "AI engineer",
+    "resume": "Built a retrieval augmented generation service in Python. Evaluated large language models and indexed embeddings in a vector database.",
+    "job": "Required: Python, RAG, LLMs and vector databases.\nPreferred: LangGraph and model monitoring."
+  },
+  {
+    "title": "Cybersecurity analyst",
+    "resume": "Monitored SIEM alerts in Splunk. Supported incident response and produced threat intelligence reports.",
+    "job": "Required: SIEM, Splunk, threat hunting and incident response.\nPreferred: cloud security."
+  },
+  {
+    "title": "Registered nurse",
+    "resume": "RN with experience in patient assessment and wound care. Recorded vital signs in electronic health records. Certified in basic life support.",
+    "job": "Required: registered nurse, BLS, vital signs and infection control.\nPreferred: EHR and wound care."
+  },
+  {
+    "title": "Primary school teacher",
+    "resume": "Developed lesson plans and student assessments for mathematics classes. Used differentiated instruction and Google Classroom.",
+    "job": "Required: lesson planning, student assessment and classroom management.\nPreferred: differentiated instruction and tutoring."
+  },
+  {
+    "title": "Solar installer",
+    "resume": "Installed solar panels on residential roofs. Completed electrical wiring and trained apprentices in electrical safety.",
+    "job": "Required: solar panel installation, electrical safety and blueprint reading.\nPreferred: battery management systems."
+  },
+  {
+    "title": "Delivery driver",
+    "resume": "Planned routes and delivered packages to retail stores. Completed daily vehicle inspections and captured proof of delivery.",
+    "job": "Required: parcel delivery, route planning and defensive driving.\nPreferred: vehicle inspection and proof of delivery."
+  },
+  {
+    "title": "Agricultural technician",
+    "resume": "Managed crop rotation, monitored drip irrigation and carried out soil testing across three farms.",
+    "job": "Required: soil analysis, drip irrigation and integrated pest management.\nPreferred: crop rotation and tractor operation."
+  },
+  {
+    "title": "Sales representative",
+    "resume": "Managed B2B sales accounts using Salesforce. Generated leads through cold calls and handled contract negotiations.",
+    "job": "Required: B2B sales, lead generation, cold calling and CRM.\nPreferred: Salesforce and pipeline management."
+  },
+  {
+    "title": "Accountant",
+    "resume": "Processed payroll, managed accounts payable and prepared bank reconciliations in QuickBooks.",
+    "job": "Required: payroll processing, accounts payable and bank reconciliation.\nPreferred: GST and financial reporting."
+  },
+  {
+    "title": "Chef",
+    "resume": "Led food preparation and menu planning for a hotel restaurant. Trained staff in food safety and HACCP.",
+    "job": "Required: food prep, food safety, HACCP and kitchen management.\nPreferred: menu planning and food costing."
+  },
+  {
+    "title": "Graphic designer",
+    "resume": "Designed brand identity systems and marketing materials using Figma and Photoshop. Edited videos for digital campaigns.",
+    "job": "Required: Figma, Adobe Photoshop and typography.\nPreferred: video editing and motion graphics."
+  },
+  {
+    "title": "Construction supervisor",
+    "resume": "Managed site supervision, construction safety and cost estimating on housing projects. Read blueprints and coordinated subcontractors.",
+    "job": "Required: site supervision, blueprint reading and construction safety.\nPreferred: AutoCAD and quantity surveying."
+  },
+  {
+    "title": "Home care assistant",
+    "resume": "Provided personal care and dementia care in a home care setting. Completed first aid training and helped with care plans.",
+    "job": "Required: personal care, first aid and infection control.\nPreferred: dementia care and care planning."
+  },
+  {
+    "title": "Digital marketer",
+    "resume": "Ran email marketing campaigns, improved search engine optimization and tracked conversion rate in GA4.",
+    "job": "Required: SEO, Google Analytics and Google Ads.\nPreferred: content marketing and email marketing."
+  },
+  {
+    "title": "Retail associate",
+    "resume": "Provided customer service, processed payments at the point of sale and handled cash during closing shifts.",
+    "job": "Required: POS systems, cash handling and customer service.\nPreferred: visual merchandising and stock replenishment."
+  }
+]

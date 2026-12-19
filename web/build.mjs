@@ -27,10 +27,15 @@ for (const font of ['manrope', 'dm-sans']) {
 const example = await Promise.all(['sample_resume', 'sample_job_description', 'second_job_description']
   .map(file => readFile('examples/' + file + '.txt', 'utf8')));
 await writeFile(join(out, 'sample.json'), JSON.stringify(example));
+const roles = JSON.parse(await readFile('web/examples.json', 'utf8'));
+roles.unshift({title:'Backend developer', resume:example[0], job:example[1]});
+await writeFile(join(out, 'examples.json'), JSON.stringify(roles));
 
 const {dependencies} = JSON.parse(await readFile('package.json', 'utf8'));
 const licenses = [
   'RoleRhyme browser components',
+  'This service uses the ESCO classification of the European Commission.',
+  'Adapted English labels from ESCO v1.2.1. https://esco.ec.europa.eu/en/use-esco/download',
   'Pyodide ' + dependencies.pyodide + ' (MPL-2.0). Unmodified runtime source and license: https://github.com/pyodide/pyodide/tree/' + dependencies.pyodide,
   'CPython 3.14.2. Source: https://github.com/python/cpython/tree/v3.14.2',
   await readFile('web/PYTHON-LICENSE.txt', 'utf8'),

@@ -2,7 +2,7 @@
 
 Each request is an independent resume plus one `jd` string or a `jobs` array of strings. No job title field is needed. The agent keeps display labels outside the process. One invalid item rejects the entire request.
 
-## Response contract for 1.0.0
+## Response contract for 1.1.0
 
 | Field | Meaning |
 |---|---|
@@ -20,12 +20,12 @@ An unsuccessful request returns only `{"error":{"code":"invalid_input","message"
 
 ## How scoring works
 
-Normalize Unicode with NFKC, remove common contact patterns, fold case, canonicalize aliases, and discard stopwords, standalone numbers and unrecognized one-character words. Count unigrams and adjacent pairs inside each clause after filtering. A skill phrase such as Machine Learning becomes one canonical term. Pair features never span newlines or sentence breaks.
+Normalize Unicode with NFKC, remove common contact patterns, fold case, canonicalize aliases, and discard stopwords, standalone numbers and most unrecognized one-character words. For Chinese and Japanese text, the scorer keeps individual characters and adjacent pairs to capture some shared wording without spaces. Count unigrams and adjacent pairs inside each clause after filtering. A skill phrase such as Machine Learning becomes one canonical term. Pair features never span newlines or sentence breaks.
 
 Keep the 500 most frequent features across the **pair**, breaking ties lexicographically. For each retained term, `df` is the number of documents containing it, either one or two. Each coordinate is `count × (1 + ln(3 / (1 + df)))`. Divide the dot product by the product of the two vector lengths and multiply by 100. If selection leaves a zero vector the similarity is zero. Text without usable features is rejected before selection.
 
-Technical coverage equals `100 × matched distinct skills / distinct job skills`. Preferred and uncertain mentions count equally. Cue labels inform advice only. Keyword coverage uses the same fraction on recognized professional terms and stays diagnostic to avoid a third, overlapping weight.
+Skill coverage equals `100 × matched distinct skills / distinct job skills`. Preferred and uncertain mentions count equally. Cue labels inform advice only. Keyword coverage uses the same fraction on recognized professional terms and stays diagnostic to avoid a third, overlapping weight.
 
-Use the original blend `round(0.6 × text_similarity + 0.4 × skills.coverage, 1)` after rounding both percentages to one decimal with Python's round. If there are no recognized job skills, technical coverage is null and the overall value is the text percentage alone. A null keyword percentage likewise means no recognized keyword denominator.
+Use the original blend `round(0.6 × text_similarity + 0.4 × skills.coverage, 1)` after rounding both percentages to one decimal with Python's round. If there are no recognized job skills, skill coverage is null and the overall value is the text percentage alone. A null keyword percentage likewise means no recognized keyword denominator.
 
 Each job is fitted separately with the same resume. Adding another job leaves previous component scores unchanged. Different wording, post lengths, vocabulary and text-only weighting make ranking approximate.

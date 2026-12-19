@@ -108,7 +108,7 @@ class ProcessTests(unittest.TestCase):
 
     def test_host_rejects_unverified_output(self):
         for output in (b"unreadable", b"{}",
-                       b'{"version":"1.0.0","results":[{"overall_score":117}]}'):
+                       b'{"version":"1.1.0","results":[{"overall_score":117}]}'):
             with patch.object(demo.subprocess, "run",
                               return_value=subprocess.CompletedProcess([], 0, stdout=output)):
                 self.assertEqual(demo.run_engine(demo.SCRIPT, GOOD)["error"]["code"], "unavailable")

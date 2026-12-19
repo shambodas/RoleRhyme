@@ -1,7 +1,9 @@
 # Upload Resume Scorer to Agensi
 
 **Choose one file in this folder**  
-[resume-scorer-agent-skill-v1.0.0.zip](resume-scorer-agent-skill-v1.0.0.zip)
+[resume-scorer-agent-skill-v1.1.0.zip](resume-scorer-agent-skill-v1.1.0.zip)
+
+For an existing listing, upload version 1.1.0 as an update in Creator Studio. See the [occupation coverage notes](development/OCCUPATION_COVERAGE.md).
 
 The ZIP already contains the complete skill. You do not need a GitHub repository, Flask server, separate hosting, or API key for scoring. Keep this checklist and [the listing draft](development/MARKETPLACE_LISTING.md) open while filling out the form. Both are for you.
 
@@ -32,7 +34,7 @@ Go to [Agensi's submission form](https://www.agensi.io/dashboard/submit). Upload
 
 | Portal field | What to enter |
 |---|---|
-| Name | Resume Match and Skill Gap Coach for Tech Roles. Check availability in the portal. |
+| Name | Resume Match and Skill Gap Coach Across Occupations. Check availability in the portal. |
 | Summary | Copy the one-sentence summary near the top of the draft. |
 | What it does | Copy the five action bullets as separate entries. |
 | Description | Copy the **About this skill** section through **Known limitations**. |
@@ -48,7 +50,7 @@ Keep external links, private data and the creator-only notes out of public listi
 
 Agensi puts a submitted listing into **Pending**. New submissions go through security checks, AI review and human approval. Allow up to 48 hours. If rejected, check the dashboard for the reason and follow the resubmission instructions. See [review and approval](https://www.agensi.io/docs/review-and-approval).
 
-Once **Live**, ask a connected agent to use the skill with the [synthetic resume](examples/sample_resume.txt) and [backend job](examples/sample_job_description.txt). With the supplied text unchanged, version 1.0.0 should report **47.3% overall** and **62.5% technical coverage**. Compare with the [reference JSON](examples/sample_output.json).
+Once **Live**, ask a connected agent to use the skill with the [synthetic resume](examples/sample_resume.txt) and [backend job](examples/sample_job_description.txt). With the supplied text unchanged, version 1.1.0 should report **47.3% overall** and **62.5% skill coverage**. Compare with the [reference JSON](examples/sample_output.json).
 
 ## 5. Test or rebuild later
 

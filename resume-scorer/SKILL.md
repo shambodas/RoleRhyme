@@ -1,6 +1,6 @@
 ---
 name: resume-scorer
-description: Compare a job seeker's own resume or CV to one or more job descriptions, run a Python match scorer, identify technical and keyword gaps, and suggest evidence-based edits. Use for application tailoring and role comparison. Excludes candidate screening and hiring decisions.
+description: Compare a job seeker's own resume or CV to one or more job descriptions, run a Python match scorer, identify skill and keyword gaps across occupations, and suggest evidence-based edits. Use for application tailoring and role comparison. Excludes candidate screening and hiring decisions.
 ---
 
 # Resume Scorer
@@ -37,7 +37,7 @@ Here `script_path` is the absolute path to the trusted script and `payload` is t
 
 ## Check the outcome before reporting
 
-- Require exit 0, one JSON object, `version` equal to `1.0.0`, `resume_skills` and a `results` array containing one complete row per input. Verify every one-based `job_index` appears exactly once. Expect numeric percentages in [0, 100], except coverage may be `null`. Use `rank` and `weights` as returned. See [the contract and formula](references/scoring_methodology.md).
+- Require exit 0, one JSON object, `version` equal to `1.1.0`, `resume_skills` and a `results` array containing one complete row per input. Verify every one-based `job_index` appears exactly once. Expect numeric percentages in [0, 100], except coverage may be `null`. Use `rank` and `weights` as returned. See [the contract and formula](references/scoring_methodology.md).
 - Exit 2 gives `error.code` and `error.message` for invalid input. Correct serialization if possible or request the specific missing or cleaned text. Resubmit the entire batch. Exit 1 indicates a processing failure.
 - If the script is unavailable, execution is blocked, a timeout occurs, or output is incomplete, inconsistent or unreadable, report that no verified score is available. Do not estimate, reuse a previous score, rank roles, or supply percentages. Offer a clearly labeled qualitative review only if the user wants one. Never report raw tracebacks.
 - Never calculate, adjust, smooth or round the supplied scores. Display `null` as “N/A — no recognized terms in this category.” If the user requests JSON, provide the verified engine output unchanged, separate from commentary.

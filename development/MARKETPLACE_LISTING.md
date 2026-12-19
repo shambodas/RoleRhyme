@@ -1,12 +1,12 @@
-# Creator draft · Resume Scorer 1.0.0
+# Creator draft · Resume Scorer 1.1.0
 
-**Suggested listing name** — Resume Match and Skill Gap Coach for Tech Roles
+**Suggested listing name** — Resume Match and Skill Gap Coach Across Occupations
 
-**Summary** — Compare your resume with up to ten job posts, see which technical requirements your experience supports, and get practical edits that stay true to your work.
+**Summary** — Compare your resume with up to ten job posts, see which job requirements your experience supports, and get practical edits that stay true to your work.
 
 ## What it does
 
-- Score how closely your resume matches the wording and technical skills in a job post.
+- Score how closely your resume matches the wording and job skills in a job post.
 - Separate likely required skills from preferred and unclear mentions.
 - Highlight the projects and experience worth moving up your resume.
 - Suggest factual bullet edits and identify specific skills to practice.
@@ -16,6 +16,8 @@
 
 | Audience | Benefit | Request to try |
 |---|---|---|
+| Care and education professionals | Check required qualifications and transferable skills | “Which patient care requirements are missing from my resume?” |
+| Trades and operations workers | Spot missing tools, processes and credentials | “Compare my experience with these field service jobs.” |
 | Engineering students | Translate a project into a relevant bullet | “Compare my project resume with this internship and tighten the first bullet.” |
 | Backend and data developers | Find required technologies missing from the description of their work | “Which skills can I already back up, and what should I learn?” |
 | Career changers | Distinguish transferable evidence from experience still to build | “Show which parts of my old job relate to this data role.” |
@@ -23,27 +25,29 @@
 
 ## About this skill
 
-A job posting can ask for a long list of technologies. It can be hard to tell which gaps need a clearer example and which need hands-on practice. This skill connects each suggestion to what you actually wrote.
+A job posting can ask for a long list of skills. It can be hard to tell which gaps need a clearer example and which need hands-on practice. This skill connects each suggestion to what you actually wrote.
 
 ### How it works
 
-Share your own resume and one or more job descriptions with your agent. A Python script compares the texts, counts technical terms and identifies gaps. Your agent checks the original wording, explains the strongest evidence, and suggests a focused edit. Ask for JSON if you want to keep the numerical results.
+Share your own resume and one or more job descriptions with your agent. A Python script compares the texts, counts job skills and identifies gaps. Your agent checks the original wording, explains the strongest evidence, and suggests a focused edit. Ask for JSON if you want to keep the numerical results.
 
 ### Frameworks and tools
 
-The scorer runs in the agent's Python environment using the standard library. It uses TF-IDF cosine similarity and a vocabulary of 131 technical concepts. It recognizes common equivalents such as Postgres and PostgreSQL. The script requires no model key or external scoring service.
+The scorer runs in the agent's Python environment using the standard library. It uses TF-IDF cosine similarity and a vocabulary of over 12,000 skills and knowledge concepts. It recognizes common equivalents such as Postgres and PostgreSQL. The script requires no model key or external scoring service.
 
-### Why use it instead of a plain prompt?
+This service uses the ESCO classification of the European Commission. The vocabulary adapts selected English ESCO v1.2.1 labels and adds common workplace terms.
+
+### How consistent are the results?
 
 The same text and engine version produce repeatable numbers. You can see the matching terms and how each component contributes. The agent uses the source documents to explain what the numbers miss, including experience you explicitly say you lack.
 
 ### Use cases
 
-Prepare an internship application, review a technical resume before applying, compare backend and embedded roles, or rerun a comparison after a factual revision.
+Prepare an internship application, review a clinical resume before applying, compare teaching and training roles, or rerun a comparison after a factual revision.
 
 ### Known limitations
 
-Best for English-language technical roles. Ambiguous requirements, negations, unfamiliar technologies and extraction errors can affect the result. Scores reflect wording and skill mentions. They cannot establish proficiency, predict recruiting outcomes or reproduce a specific ATS. Designed for a job seeker's own resume only.
+Works best with English descriptions across occupations. Ambiguous requirements, negations, unfamiliar technologies and extraction errors can affect the result. Scores reflect wording and skill mentions. They cannot establish proficiency, predict recruiting outcomes or reproduce a specific ATS. Designed for a job seeker's own resume only.
 
 ## Getting started
 
@@ -70,7 +74,7 @@ Use a compatible agent connected to Agensi. After obtaining access, ask it to us
 | Measure | Result | Weight |
 |---|---:|---:|
 | Text similarity | 37.2% | 60% |
-| Technical coverage | 62.5% | 40% |
+| Skill coverage | 62.5% | 40% |
 | Professional keywords | 50.0% | Diagnostic only |
 
 ### What the documents show
@@ -95,18 +99,18 @@ The packaging detail comes from the final resume sentence. There is no evidence 
 
 ### Assessment
 
-Start with the interface question. It may reveal relevant experience you already have. The score combines pairwise TF-IDF cosine similarity and recognized technical coverage. It measures wording and mentions, cannot verify proficiency, and does not predict an ATS result or hiring outcome.
+Start with the interface question. It may reveal relevant experience you already have. The score combines pairwise TF-IDF cosine similarity and recognized skill coverage. It measures wording and mentions, cannot verify proficiency, and does not predict an ATS result or hiring outcome.
 
 ## FAQ
 
 **Will adding the same word repeatedly improve my result?** Repeated skill mentions count once. Repetition can change text similarity and make a resume harder to read. Show how you used a skill instead.
 
-**What does N/A mean?** The job has no recognized terms for that measure. When technical coverage is unavailable, the overall score uses only text similarity.
+**What does N/A mean?** The job has no recognized terms for that measure. When skill coverage is unavailable, the overall score uses only text similarity.
 
 ## Creator-only submission notes
 
 - **Recommended introductory price** — US$5.00 one time. This is a suggestion for a focused, reusable tool. No price has been set and buyer demand has not been tested.
 - **Suggested primary category** — Productivity. Secondary choices are Education & Learning and HR & Recruiting, with the self-review scope kept explicit.
-- **Tags** — resume, CV, job search, job description, skill gaps, technical skills, career development, resume tailoring, Python, internships.
+- **Tags** — resume, CV, job search, job description, skill gaps, job skills, career development, resume tailoring, Python, internships.
 - **Search keywords** — resume match, job fit, CV review, keyword gaps, job comparison, technical resume, graduate jobs, career switch.
 - Use the plain-language title above in the listing form. Availability remains unverified. Review the auto-detected permissions and use the supplied synthetic attachments when reproducing the example. Keep this note outside the buyer-facing description. Nothing has been submitted.

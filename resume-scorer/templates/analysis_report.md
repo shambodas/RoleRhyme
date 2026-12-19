@@ -5,7 +5,7 @@
 | Measure | Result | Contribution rule |
 |---|---:|---|
 | Text similarity | {text_similarity}% | {text weight} |
-| Technical coverage | {coverage or N/A} | {skill weight} |
+| Skill coverage | {coverage or N/A} | {skill weight} |
 | Professional keywords | {coverage or N/A} | Diagnostic only |
 
 ## What the documents show

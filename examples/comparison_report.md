@@ -1,6 +1,6 @@
 # Two roles compared against one resume
 
-| Rank | Role | Overall | Text similarity | Technical coverage | Missing required mentions |
+| Rank | Role | Overall | Text similarity | Skill coverage | Missing required mentions |
 |---:|---|---:|---:|---:|---|
 | 1 | Backend developer | 47.3% | 37.2% | 62.5% | AWS, REST API |
 | 2 | Embedded systems developer | 11.7% | 6.2% | 20.0% | Embedded C, SPI, UART |
@@ -11,4 +11,4 @@
 
 **One Projects edit** — Replace “Packaged the service with Docker and set up CI/CD in GitHub Actions” with “Packaged the sensor validation service with Docker and configured CI/CD in GitHub Actions.”
 
-Each row uses 60% text similarity and 40% technical coverage. The vocabulary and number of skills differ by role. These figures measure document overlap and cannot predict selection.
+Each row uses 60% text similarity and 40% skill coverage. The vocabulary and number of skills differ by role. These figures measure document overlap and cannot predict selection.

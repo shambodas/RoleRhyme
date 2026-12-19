@@ -1,6 +1,6 @@
 # Roles compared against one resume
 
-| Rank | Job | Overall | Text similarity | Technical coverage | Important missing mentions |
+| Rank | Job | Overall | Text similarity | Skill coverage | Important missing mentions |
 |---:|---|---:|---:|---:|---|
 | {rank} | {title mapped by job_index} | {overall_score}% | {text_similarity}% | {coverage or N/A} | {required first, distinguish other gaps} |
 

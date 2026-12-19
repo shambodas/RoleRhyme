@@ -19,7 +19,10 @@ class ReleaseTests(unittest.TestCase):
             files = validator.validate(a)
             self.assertEqual(len(files), 7)
             self.assertEqual(sum(name.endswith("SKILL.md") for name in files), 1)
-            self.assertLess(len(files["scripts/resume_scorer.py"]), 20000)
+            code = files["scripts/resume_scorer.py"].decode("utf-8")
+            validator.check_script(code)
+            with self.assertRaisesRegex(ValueError, "logic exceeds"):
+                validator.check_script(code + "\n# " + "x" * 20_000)
 
     def test_unlisted_members_rejected(self):
         with TemporaryDirectory() as folder:

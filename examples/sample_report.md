@@ -5,7 +5,7 @@
 | Measure | Result | Weight |
 |---|---:|---:|
 | Text similarity | 37.2% | 60% |
-| Technical coverage | 62.5% | 40% |
+| Skill coverage | 62.5% | 40% |
 | Professional keywords | 50.0% | Diagnostic only |
 
 ## What the documents show
@@ -30,4 +30,4 @@ The packaging detail comes from the final resume sentence. There is no evidence 
 
 ## Assessment
 
-Start with the interface question. It may reveal relevant experience you already have. The score combines pairwise TF-IDF cosine similarity and recognized technical coverage. It measures wording and mentions, cannot verify proficiency, and does not predict an ATS result or hiring outcome.
+Start with the interface question. It may reveal relevant experience you already have. The score combines pairwise TF-IDF cosine similarity and recognized skill coverage. It measures wording and mentions, cannot verify proficiency, and does not predict an ATS result or hiring outcome.

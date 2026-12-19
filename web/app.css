@@ -194,3 +194,14 @@ tr.selected{background:#eff9f4}
  .bars{min-width:30%}
  *{print-color-adjust:exact}
 }
+
+#exampleRole,.phrase-check input{
+  font:inherit;font-size:16px;color:var(--ink);background:white;border:1px solid #b4cfc5;
+  border-radius:10px;width:100%;padding:11px 12px;margin-top:14px
+}
+#exampleRole:focus,.phrase-check input:focus{outline:2px solid var(--green);outline-offset:2px}
+.phrase-check{border-top:1px solid var(--rule);padding-top:16px;margin-top:20px}
+.phrase-check summary{color:var(--green);font-weight:650;cursor:pointer}
+.phrase-check p:not(:empty){margin-top:10px}
+.phrase-check input{max-width:32rem}
+@media print{.phrase-check{display:none}}

@@ -59,8 +59,9 @@ for (const button of document.querySelectorAll('[data-help]')) {
     } else {
       dialog('How it works', [
         '1. Add your resume and up to ten job descriptions. Review the extracted text for missing lines, especially in PDFs with columns. Use pasted text for scans.',
-        '2. The scorer compares words and adjacent phrases using TF-IDF cosine similarity (60%) and checks the share of technical skills mentioned in both texts (40%). When a post has no recognized skills, the score uses text similarity alone.',
-        '3. Check the gaps against your experience. Keyword overlap is shown separately. Labels and negations can be misread, especially outside English. The score measures wording and cannot predict hiring or ATS results.'
+        '2. The score combines text similarity (60%) with the share of recognized job skills in your resume (40%). If the listing has no recognized skills, only the wording counts.',
+        '3. Check the gaps against your experience. Matching works best in English. Use “Check another phrase” in your report for local credentials or unfamiliar terms. Scores cannot confirm qualifications or predict hiring decisions.',
+        'This service uses the ESCO classification of the European Commission. RoleRhyme adapts selected English labels from ESCO v1.2.1 and adds common workplace terms.'
       ]);
     }
   };
@@ -233,25 +234,32 @@ $('download').onclick = () => {
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
 
-async function example() {
-  lock('Loading example…');
+$('sample').onclick = async () => {
+  lock('Loading examples…');
   try {
-    const response=await fetch('/sample.json');
+    const response = await fetch('/examples.json');
     if (!response.ok) throw new Error();
-    const [cv,role] = await response.json();
-    jobs.splice(0,jobs.length,role);
-    resume.value=cv;
-    $('resumeInfo').textContent='Example resume';
-    showEditor(true);
-    selectJob(0,false);
-    notice();
+    const roles = await response.json();
+    const select = document.createElement('select');
+    select.id = 'exampleRole';
+    select.setAttribute('aria-label','Example occupation');
+    for (const role of roles) select.add(new Option(role.title));
+    const message = hasData() ? 'Loading an example replaces your current resume and job descriptions.'
+      : 'Choose a field to try with a fictional resume and job description.';
+    dialog('Try an example', [message], 'Load example', () => {
+      const example = roles[select.selectedIndex];
+      jobs.splice(0,jobs.length,example.job);
+      resume.value = example.resume;
+      $('resumeInfo').textContent = 'Example resume';
+      showEditor(true);
+      selectJob(0,false);
+      notice();
+    });
+    $('dialogBody').append(select);
+    select.focus();
   } catch {
-    notice('The example could not load. Check the connection and try again.');
-  } finally {lock();}
-}
-$('sample').onclick = () => {
-  if (hasData()) dialog('Load the example?',['This replaces your current inputs with a fictional resume and posting.'],'Load example',example);
-  else example();
+    notice('The examples could not load. Check the connection and try again.');
+  } finally { lock(); }
 };
 
 function score(payload) {
@@ -301,7 +309,7 @@ inputs.onsubmit = async event => {
     if (data.error) return notice(data.error);
     if (data.results?.length !== jobs.length || data.results.some(row=>!Number.isFinite(row.overall_score))) throw new Error();
     result = data;
-    showReport(data);
+    showReport(data, {resume:resume.value, jobs});
     inputs.hidden = true;
     $('sample').hidden = true;
     $('results').hidden = false;

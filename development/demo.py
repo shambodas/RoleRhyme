@@ -30,7 +30,7 @@ def run_engine(script: Path, request: dict) -> dict:
         if process.returncode == 2 and isinstance(data, dict) and "error" in data:
             return {"error": data["error"]}
         jobs = len(request["jobs"]) if "jobs" in request else 1
-        if process.returncode or data["version"] != "1.0.0" or len(data["results"]) != jobs:
+        if process.returncode or data["version"] != "1.1.0" or len(data["results"]) != jobs:
             raise ValueError
         if sorted(row["job_index"] for row in data["results"]) != list(range(1, jobs + 1)):
             raise ValueError
