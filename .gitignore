@@ -24,3 +24,8 @@ Thumbs.db
 
 # Local project notes
 /README.md
+
+# Vercel site build and local browser tests
+/node_modules/
+/web-dist/
+/.vercel/

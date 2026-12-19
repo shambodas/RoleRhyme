@@ -1,0 +1,17 @@
+private/
+README.md
+my_resume.*
+my_job.*
+my_job_description.*
+resume.txt
+resume.docx
+resume.pdf
+*.zip
+.env*
+.git/
+.venv/
+__pycache__/
+node_modules/
+web-dist/
+development/
+AGENSI_SUBMISSION.md

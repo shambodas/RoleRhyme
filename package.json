@@ -1,0 +1,20 @@
+{
+  "name": "rolerhyme-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node web/build.mjs",
+    "test": "node web/check.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "fflate": "0.8.4",
+    "pdfjs-dist": "6.5.438",
+    "pyodide": "314.0.8"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
