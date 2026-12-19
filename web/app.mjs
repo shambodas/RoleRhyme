@@ -13,6 +13,22 @@ let busy = false;
 let onConfirm;
 let mode = 'file';
 
+function waves() {
+  const node = $('waves');
+  const namespace = 'http://www.w3.org/2000/svg';
+  for (let i = 0; i < 18; ++i) {
+    const path = document.createElementNS(namespace,'path');
+    const left = 'M-10 ' + (43+i*6) + ' C150 ' + (48+i*12) + ' 180 ' + (251-i*11) + ' 460 ' + (90+i*5);
+    const right = ' M1450 ' + (68+i*6) + ' C1270 ' + (205-i*10) + ' 1210 ' + (5+i*9) + ' 1000 135';
+    path.setAttribute('d',left + right);
+    path.setAttribute('stroke','#a5d2c2');
+    path.setAttribute('fill','none');
+    path.setAttribute('opacity','.62');
+    node.append(path);
+  }
+}
+waves();
+
 function notice(message='') {
   $('notice').hidden = !message;
   $('notice').textContent = message;
@@ -74,7 +90,7 @@ function refresh(label) {
   $('clear').hidden = !hasData();
   $('addJob').hidden = jobs.length >= 10;
   $('analyze').querySelector('span').textContent = label || (jobs.length > 1 ? 'Compare ' + jobs.length + ' jobs' : 'Analyze match');
-  for (const item of document.querySelectorAll('#inputs button, #inputs textarea')) item.disabled = busy;
+  for (const item of document.querySelectorAll('#inputs button, #sample, #inputs textarea')) item.disabled = busy;
 }
 
 function lock(label) {
@@ -112,14 +128,8 @@ function selectJob(index, focus=true) {
     };
     tab.append(label,remove);
     bar.append(tab);
+    if (i === index) bar.scrollLeft = tab.offsetLeft - bar.offsetLeft;
   });
-  const active = bar.children[index];
-  if (active) {
-    const left = active.offsetLeft;
-    const right = left + active.offsetWidth;
-    if (left < bar.scrollLeft) bar.scrollLeft = left;
-    if (right > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = right - bar.clientWidth;
-  }
   refresh();
   if (focus) job.focus();
 }
@@ -188,6 +198,9 @@ for (const event of ['dragover','drop']) {
 function editInputs() {
   $('results').hidden = true;
   inputs.hidden = false;
+  $('sample').hidden = false;
+  $('title').innerHTML = 'Resume <em>match</em> scorer';
+  $('intro').textContent = 'Compare your resume with a job description to see your strengths and skill gaps.';
   $('analysis').replaceChildren();
   $('comparison').replaceChildren();
   result = null;
@@ -290,11 +303,13 @@ inputs.onsubmit = async event => {
     result = data;
     showReport(data);
     inputs.hidden = true;
+    $('sample').hidden = true;
     $('results').hidden = false;
     $('another').hidden = jobs.length>=10;
-    $('reportTitle').textContent = jobs.length > 1 ? 'Job comparison' : 'Match report';
+    $('title').innerHTML = jobs.length > 1 ? 'Job <em>comparison</em>' : 'Your <em>match</em> report';
+    $('intro').textContent = jobs.length > 1 ? 'Select a role to explore the matches and gaps behind its score.' : 'See where your experience lines up and what to clarify before you apply.';
     window.scrollTo(0,0);
-    $('reportTitle').focus({preventScroll:true});
+    $('title').focus({preventScroll:true});
   } catch {
     notice('The scorer could not run. Check your connection, enable WebAssembly in a current browser and try again.');
   } finally {lock();}
