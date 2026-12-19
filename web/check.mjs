@@ -90,6 +90,7 @@ try {
   assert.equal(await $('#dialog').isVisible(),true);
   await page.keyboard.press('Escape');
   await $('#sample').click();
+  await $('#exampleRole').waitFor();
   assert.equal(await $('#exampleRole option').count(),16);
   await $('#confirm').click();
   await page.waitForFunction(()=>document.getElementById('resume').value.includes('FastAPI'));
